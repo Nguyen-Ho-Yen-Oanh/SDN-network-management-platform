@@ -1,0 +1,200 @@
+# ============================================
+# Python
+# ============================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+pythonenv*
+
+# ============================================
+# Distribution / Packaging
+# ============================================
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ============================================
+# Virtual Environment
+# ============================================
+.venv/
+venv/
+ENV/
+env/
+
+# ============================================
+# IDE / Editor
+# ============================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+*.log
+
+# ============================================
+# Flask / Web
+# ============================================
+instance/
+.webassets-cache
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# ============================================
+# OS-Ken / SDN
+# ============================================
+*.ovs
+*.pcap
+*.pcapng
+*.log
+
+# ============================================
+# Mininet
+# ============================================
+*.mn
+*.topo
+*.pyc
+
+# ============================================
+# Docker
+# ============================================
+*.pid
+docker-compose.override.yml
+
+# ============================================
+# Temporary files
+# ============================================
+tmp/
+temp/
+*.tmp
+*.temp
+*.swp
+*.swo
+*.bak
+
+# ============================================
+# Secrets / Credentials
+# ============================================
+*.key
+*.pem
+*.crt
+*.csr
+.env.local
+.env.*.local
+secrets/
+credentials/
+config_local.py
+config_local.json
+
+# ============================================
+# OS
+# ============================================
+Thumbs.db
+.DS_Store
+.directory
+Desktop.ini
+
+# ============================================
+# Project specific
+# ============================================
+# Log files
+logs/
+*.log
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Backup files
+*.bak
+*.backup
+
+# Network captures
+*.pcap
+*.pcapng
+
+# Mininet files
+*.mn
+/tmp/mininet*
+
+# OVS files
+/var/run/openvswitch/
+/var/log/openvswitch/
+
+# SDN Controller logs
+controller_logs/
+
+# Web static cache
+web/static/.webassets-cache
+web/__pycache__/
+
+# IDE specific
+.vscode/
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+
+# Environment variables
+.env
+.env.local
+.env.production
+
+# Test results
+coverage/
+htmlcov/
+.pytest_cache/
+.tox/
+*.coverage
+*.cover
+
+# OS generated files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ============================================
+# Jupyter Notebooks
+# ============================================
+.ipynb_checkpoints/
+*.ipynb
+
+# ============================================
+# MyPy
+# ============================================
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# ============================================
+# Pyre type checker
+# ============================================
+.pyre/

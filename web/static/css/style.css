@@ -1,0 +1,558 @@
+:root {
+    --bg-primary: #0a0e17;
+    --bg-secondary: #1a2332;
+    --bg-card: rgba(26, 35, 50, 0.9);
+    --text-primary: #00ff88;
+    --text-secondary: #8899aa;
+    --border-color: #00ff88;
+    --shadow-color: rgba(0, 255, 136, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: 'Courier New', monospace;
+    overflow-x: hidden;
+}
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 220px;
+    height: 100vh;
+    background: var(--bg-secondary);
+    border-right: 1px solid var(--border-color);
+    padding: 20px 0;
+    z-index: 1000;
+}
+
+.sidebar-header {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.sidebar-header h3 {
+    color: var(--text-primary);
+    margin: 0;
+    font-size: 1.2em;
+}
+
+.sidebar-header small {
+    color: var(--text-secondary);
+}
+
+.sidebar .nav-link {
+    color: var(--text-secondary);
+    padding: 12px 20px;
+    border-left: 3px solid transparent;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.sidebar .nav-link:hover {
+    color: var(--text-primary);
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.sidebar .nav-link.active {
+    color: var(--text-primary);
+    border-left-color: var(--text-primary);
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.sidebar .nav-link i {
+    width: 20px;
+    margin-right: 10px;
+}
+
+.sidebar-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.main-content {
+    margin-left: 220px;
+    padding: 20px 30px;
+    min-height: 100vh;
+}
+
+.header {
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 20px;
+}
+
+.header h1 {
+    margin: 0;
+    font-size: 1.8em;
+}
+
+.card-sdn {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.card-sdn .card-header {
+    background: rgba(0, 255, 136, 0.05);
+    border-bottom: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 12px 20px;
+    font-weight: bold;
+}
+
+.card-sdn .card-body {
+    padding: 20px;
+}
+
+.stat-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    transition: all 0.3s;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 30px var(--shadow-color);
+}
+
+.stat-icon {
+    font-size: 2.5em;
+    color: var(--text-primary);
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    color: var(--text-secondary);
+    font-size: 0.85em;
+    text-transform: uppercase;
+}
+
+.stat-value {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.table-sdn {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.table-sdn thead {
+    background: var(--bg-secondary);
+    border-bottom: 2px solid var(--border-color);
+}
+
+.table-sdn th {
+    color: var(--text-primary);
+    font-weight: bold;
+    border-color: var(--border-color);
+}
+
+.table-sdn td {
+    border-color: rgba(0, 255, 136, 0.1);
+    padding: 10px;
+}
+
+.table-sdn tbody tr:hover {
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.status-dot {
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+}
+
+.status-dot.online {
+    background: #00ff88;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
+    animation: blink 1.5s infinite;
+}
+
+.status-dot.offline {
+    background: #ff0044;
+    box-shadow: 0 0 10px rgba(255, 0, 68, 0.5);
+}
+
+@keyframes blink {
+
+    0%,
+    100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.blink {
+    animation: blink 1.5s infinite;
+}
+
+.status-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 0;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.05);
+}
+
+.status-label {
+    color: var(--text-secondary);
+}
+
+.status-value {
+    font-weight: bold;
+}
+
+.status-value.online {
+    color: #00ff88;
+}
+
+.status-value.offline {
+    color: #ff0044;
+}
+
+.progress {
+    height: 20px;
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+    font-size: 0.75em;
+    font-weight: bold;
+    line-height: 20px;
+    text-align: center;
+    transition: width 1s ease-in-out;
+}
+
+.progress-bar.warning {
+    background: #ffaa00;
+}
+
+.progress-bar.danger {
+    background: #ff0044;
+}
+
+.resource-detail {
+    font-size: 0.85em;
+    color: var(--text-secondary);
+}
+
+.event-log {
+    max-height: 200px;
+    overflow-y: auto;
+    font-size: 0.85em;
+}
+
+.event-item {
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(0, 255, 136, 0.05);
+    display: flex;
+    gap: 10px;
+}
+
+.event-time {
+    color: var(--text-secondary);
+    min-width: 70px;
+}
+
+.event-message {
+    color: var(--text-primary);
+}
+
+.event-message.info {
+    color: #00ff88;
+}
+
+.event-message.warning {
+    color: #ffaa00;
+}
+
+.event-message.error {
+    color: #ff0044;
+}
+
+.terminal-display {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 15px;
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+    max-height: 200px;
+    overflow-y: auto;
+    color: var(--text-primary);
+}
+
+.terminal-line {
+    padding: 2px 0;
+}
+
+.terminal-line .prompt {
+    color: #ffaa00;
+    margin-right: 8px;
+}
+
+.topology-display {
+    background: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    padding: 20px;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.topology-switch-group {
+    display: inline-block;
+    vertical-align: top;
+    margin: 10px 20px;
+    text-align: center;
+}
+
+.topology-switch-box {
+    border: 2px solid var(--border-color);
+    border-radius: 6px;
+    padding: 10px 20px;
+    display: inline-block;
+    background: rgba(0, 255, 136, 0.08);
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.topology-trunk-line {
+    display: inline-block;
+    vertical-align: top;
+    margin-top: 25px;
+    color: var(--text-secondary);
+    font-size: 0.8em;
+    padding: 0 10px;
+}
+
+.topology-host-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+}
+
+.topology-host-chip {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    padding: 4px 10px;
+    font-size: 0.8em;
+    min-width: 140px;
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.topology-host-chip.offline {
+    border-color: #ff0044;
+    color: #ff0044;
+    opacity: 0.7;
+}
+
+.btn-sdn {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    padding: 8px 20px;
+    border-radius: 5px;
+    transition: all 0.3s;
+}
+
+.btn-sdn:hover {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-outline-primary {
+    color: var(--text-primary);
+    border-color: var(--border-color);
+}
+
+.btn-outline-primary:hover {
+    background: var(--text-primary);
+    color: var(--bg-primary);
+}
+
+.btn-danger {
+    background: #ff0044;
+    border-color: #ff0044;
+}
+
+.btn-danger:hover {
+    background: #cc0033;
+    border-color: #cc0033;
+}
+
+.resource-item {
+    margin-bottom: 8px;
+}
+
+.resource-label {
+    display: inline-block;
+    width: 50px;
+    color: var(--text-secondary);
+    font-size: 0.85em;
+}
+
+.form-control,
+.form-select {
+    background: var(--bg-primary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+.form-control:focus,
+.form-select:focus {
+    box-shadow: 0 0 10px var(--shadow-color) !important;
+}
+
+.input-group-text {
+    background: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border-color: var(--border-color) !important;
+}
+
+::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--text-primary);
+    border-radius: 3px;
+}
+
+@media (max-width: 768px) {
+    .sidebar {
+        width: 60px;
+        padding: 10px 0;
+    }
+
+    .sidebar .nav-link span {
+        display: none;
+    }
+
+    .sidebar-header h3,
+    .sidebar-header small {
+        display: none;
+    }
+
+    .sidebar-footer span {
+        display: none;
+    }
+
+    .main-content {
+        margin-left: 60px;
+        padding: 10px 15px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-value {
+        font-size: 1.5em;
+    }
+}
+
+.status-dot.blocked {
+    background: #ff8800;
+    box-shadow: 0 0 10px rgba(255, 136, 0, 0.5);
+    animation: blink 1.5s infinite;
+}
+
+/* Traffic Monitor */
+.traffic-stat {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 15px 20px;
+    text-align: center;
+}
+
+.traffic-label {
+    display: block;
+    color: var(--text-secondary);
+    font-size: 0.85em;
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+
+.traffic-value {
+    font-size: 1.8em;
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.traffic-value.high {
+    color: #ff8800;
+}
+
+.traffic-value.very-high {
+    color: #ff0044;
+}
+
+.switch-traffic-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    background: var(--bg-secondary);
+    border-radius: 5px;
+    margin-bottom: 5px;
+    border-left: 3px solid var(--border-color);
+}
+
+.switch-traffic-item .switch-name {
+    font-weight: bold;
+    color: var(--text-primary);
+}
+
+.switch-traffic-item .switch-rx {
+    color: #00aaff;
+}
+
+.switch-traffic-item .switch-tx {
+    color: #ff8800;
+}
